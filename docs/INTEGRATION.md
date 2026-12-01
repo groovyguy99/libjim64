@@ -69,12 +69,12 @@ SDL audio stream. Use `jim64_set_volume` to set the volume.
 
 ## 8. State image
 libjim64 runs EWJ3D's real code on top of a snapshot of the game's 8 MB RDRAM, taken between two frames
-in a level with Jim loaded. `tests/snap_hub.bin` is that snapshot, taken in the hub. Use it as-is; every
-test runs on it.
-
-To make a new one, run the EarthwormJimRe3D test build to a point where Jim is standing in a level and send
-its control channel `ramdump <path>` (`port/src/game/re3d_ctrl.cpp`). The command writes RDRAM in N64 byte
-order. `jim64_global_init` rejects an image that has no player object.
+in the hub with Jim under player control. `tools/setup.py` makes it as `jim64-state.bin` with the state
+maker (`tools/statemaker/`, `build/jim_statemaker.exe <ROM> <out>`): it boots the game from its entry point
+on a small threaded libultra layer, presses Start and A through the legal screen, title, file select and
+opening comic, waits until Jim is in the hub and unlocked, closes the hub's hint message (while one is up the
+game ignores damage), and writes RDRAM in N64 byte order. `jim64_global_init` rejects an image that has no
+player object.
 
 The image is derived from the user's ROM, so ship it like the ROM: the user supplies it, or it is
 generated on their machine.

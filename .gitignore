@@ -28,3 +28,4 @@ tests/*.wav
 tests/*.png
 .deps/
 recomp/RecompiledFuncs/
+jim64-state.bin

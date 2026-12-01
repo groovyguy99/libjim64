@@ -3,13 +3,13 @@
 Earthworm Jim from *Earthworm Jim 3D* (N64) as a drop-in library, the way
 [libsm64](https://github.com/libsm64/libsm64) packages Mario from *Super Mario 64*.
 
-Everything that makes Jim *Jim* runs from EWJ3D's own recompiled code (from the EarthwormJimRe3D recomp):
+Everything that makes Jim *Jim* runs from EWJ3D's own recompiled code (N64Recomp of your ROM):
 movement and physics, the action state machine, jump / head-helicopter / head-whip / blaster, health, lives,
 death sequence, animation, his mesh and textures, and his sound effects through the game's own audio engine.
 The host game only supplies collision, input, a camera direction, and draws the triangles it gets back.
 
 No game data is in this repo: you load the user's own EWJ3D ROM at runtime (`jim64_global_init`), plus the
-8 MB state image `tests/snap_hub.bin` that the library boots from.
+8 MB state image `jim64-state.bin` that setup makes from the same ROM.
 
 ## API (include/libjim64.h)
 | libsm64 | libjim64 |
@@ -26,7 +26,16 @@ Buttons use the N64 layout: A jump (tap again in the air: head helicopter), B he
 Jim is about 8 units tall.
 
 ## Build
-`build.bat` (clang-cl + Ninja) -> `build/jim64.dll`, `build/jim64.lib`. Tests: `build/api_test.exe <rom> tests/snap_hub.bin`.
+
+Windows, with Python 3, git, and Visual Studio 2022 or newer ("Desktop development with C++" plus "C++ Clang tools").
+
+1. `python tools/setup.py "path/to/Earthworm Jim 3D (USA).z64"` (once, any byte order). It checks the ROM, builds
+   N64Recomp, makes the recompiled code in `gen/`, runs `build.bat`, and then makes `jim64-state.bin`: the state
+   maker (`build/jim_statemaker.exe`) boots the game from the ROM with no window or sound, presses through the
+   title and opening comic into the hub, and saves the game's memory once Jim is under player control (about
+   a minute).
+2. After that, `build.bat` rebuilds the library (`build/jim64.dll`, `build/jim64.lib`) and tests.
+3. Check it: `build/api_test.exe recomp/ewj3d.us.z64 jim64-state.bin` should end with `0 failures`.
 
 ## Example host
 Example host integration in `src/jim/jim_player.cpp`: J or D-pad Left swaps Banjo for Jim
@@ -39,6 +48,5 @@ and plays his sound through SDL. See docs/PROGRESS.md for status.
 This repository holds source only. No game data is included, so you need your own copy of the game:
 
 - The ROM is not included.
-- The generated C code is not included. Make it again from your ROM with N64Recomp (from the EarthwormJimRe3D recomp project).
-- The 8 MB state image (`tests/snap_hub.bin`) is not included. It is a snapshot of the game's memory, so you need to make your own from your copy of the game.
+- The generated C code and the state image are not included. `tools/setup.py` makes both from your ROM.
 - Builds and the test dumps (textures, sounds, screenshots) are not included.
