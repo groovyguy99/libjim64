@@ -57,6 +57,6 @@ add_executable(clip_dump tests/clip_dump.c)
 target_link_libraries(clip_dump jim64)
 
 # State maker: boots the game from the ROM and writes the state image (tools/statemaker).
-add_executable(jim_statemaker tools/statemaker/jim_statemaker.c tools/statemaker/sm_main.c tools/statemaker/sm_runtime.c $<TARGET_OBJECTS:jim64_gen>)
+add_executable(jim_statemaker tools/statemaker/jim_statemaker.c tools/statemaker/sm_main.c tools/statemaker/sm_runtime.c tools/statemaker/sm_sha1.c $<TARGET_OBJECTS:jim64_gen>)
 target_include_directories(jim_statemaker PRIVATE third_party gen src tools/statemaker)
 target_compile_options(jim_statemaker PRIVATE -fno-strict-aliasing -Wno-everything)

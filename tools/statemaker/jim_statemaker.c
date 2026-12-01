@@ -49,6 +49,7 @@ int main(int argc, char** argv) {
     if (argc < 3) { fprintf(stderr, "usage: jim_statemaker <ROM> <output state image> [max frames]\n"); return 1; }
     int max_frames = argc > 3 ? atoi(argv[3]) : 20000;
     if (!sm_load(argv[1], "Earthworm Jim 3D (USA)", "NJME")) return 1;
+    if (!sm_rom_sha1_is("eab14f23640cd6148d4888902cdcc00dd6111bf9")) return 1;
     sm_func_table = (const SmFuncEntry*)jim64_func_table; sm_func_count = jim64_func_count;
     sm_ipl3(0x80000400u, 0x400000);
     sm_os_init();

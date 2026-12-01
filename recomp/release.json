@@ -1,0 +1,9 @@
+{
+  "name": "libjim64",
+  "library": "jim64",
+  "statemaker": "jim_statemaker",
+  "headers": [
+    "include/libjim64.h"
+  ],
+  "readme": "libjim64 {version} for Windows x64\nEarthworm Jim from Earthworm Jim 3D (N64) as a drop-in character library, the way libsm64 packages Mario.\n\nNo game data is in this download. You need your own Earthworm Jim 3D (USA) ROM (.z64, .n64 or .v64).\n\n1. Make the state image from your ROM (once, takes about a minute):\n     jim_statemaker.exe \"Earthworm Jim 3D (USA).z64\" jim64-state.bin\n   It checks that the ROM is the unmodified USA release.\n2. In your game, link jim64.lib (or load jim64.dll), include include/libjim64.h, and pass the ROM and\n   jim64-state.bin to jim64_global_init. The API and an example host are described at\n   https://github.com/groovyguy99/libjim64\n\nNothing else is needed: no compiler, no Python, no Visual C++ redistributable.\n"
+}

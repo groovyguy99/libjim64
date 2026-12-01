@@ -29,3 +29,5 @@ tests/*.png
 .deps/
 recomp/RecompiledFuncs/
 jim64-state.bin
+dist/
+build_release/

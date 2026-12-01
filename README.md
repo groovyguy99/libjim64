@@ -11,6 +11,17 @@ The host game only supplies collision, input, a camera direction, and draws the 
 No game data is in this repo: you load the user's own EWJ3D ROM at runtime (`jim64_global_init`), plus the
 8 MB state image `jim64-state.bin` that setup makes from the same ROM.
 
+## Download (no build needed)
+
+The [Releases](https://github.com/groovyguy99/libjim64/releases) page has a ready-made Windows x64 build:
+`jim64.dll`, `jim64.lib`, `include/libjim64.h` and `jim_statemaker.exe`. All you need with it is your own Earthworm Jim 3D (USA) ROM.
+
+1. Make the state image from your ROM once: `jim_statemaker.exe "Earthworm Jim 3D (USA).z64" jim64-state.bin`. It checks that the ROM is the
+   unmodified US release (any byte order) and boots it to make the image.
+2. Link `jim64.lib` (or load `jim64.dll`) in your game, include `libjim64.h` and pass the ROM and `jim64-state.bin` to `jim64_global_init`.
+
+No compiler, Python or Visual C++ redistributable is needed. To build it yourself instead, see Build below.
+
 ## API (include/libjim64.h)
 | libsm64 | libjim64 |
 |---|---|
