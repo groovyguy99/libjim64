@@ -1,0 +1,13 @@
+# Earthworm Jim Re3D - N64Recomp config (Earthworm Jim 3D USA)
+[input]
+entrypoint = 0x80000400
+output_func_path = "RecompiledFuncs"
+symbols_file_path = "ewj3d.us.syms.toml"
+rom_file_path = "ewj3d.us.z64"
+
+[patches]
+stubs = [
+    "func_800A0C58",
+
+]
+ignored = []

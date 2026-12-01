@@ -1,0 +1,9 @@
+{
+  "rom_name": "Earthworm Jim 3D (USA)",
+  "rom_sha1": ["eab14f23640cd6148d4888902cdcc00dd6111bf9"],
+  "rom_copy": "recomp/ewj3d.us.z64",
+  "steps": [
+    {"run": ["n64recomp", "ewj3d.us.toml"], "cwd": "recomp"},
+    {"run": ["python", "tools/gen_recomp.py", "recomp/RecompiledFuncs", "gen"]}
+  ]
+}

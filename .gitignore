@@ -26,3 +26,5 @@ tests/out/
 tests/*.rgba
 tests/*.wav
 tests/*.png
+.deps/
+recomp/RecompiledFuncs/
